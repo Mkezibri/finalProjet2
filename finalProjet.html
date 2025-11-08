@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Galerie photo interactive et accessible</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background-color: #f5f5f5;
+      margin: 0;
+      padding: 20px;
+    }
+
+    h1 {
+      color: #333;
+    }
+
+    #image {
+      width: 600px;
+      height: 400px;
+      background-color: #ddd;
+      background-size: cover;
+      background-position: center;
+      margin: 20px auto;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #555;
+      font-size: 1.2em;
+      font-weight: bold;
+      transition: background-image 0.5s ease-in-out, color 0.3s;
+    }
+
+    .gallery {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-top: 20px;
+    }
+
+    .gallery img {
+      width: 200px;
+      height: 150px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: transform 0.3s, box-shadow 0.3s;
+      object-fit: cover;
+    }
+
+    .gallery img:hover,
+    .gallery img:focus {
+      transform: scale(1.05);
+      box-shadow: 0 0 10px rgba(0,0,0,0.3);
+      outline: 3px solid #0078d7;
+      outline-offset: 4px;
+    }
+  </style>
+</head>
+
+<body onload="initGallery()">
+
+  <h1>Galerie photo interactive et accessible</h1>
+  <p>Utilisez la souris ou le clavier (Tab + Entrée) pour naviguer.</p>
+
+  <div id="image" aria-live="polite">
+    Survolez ou sélectionnez une image ci-dessous pour l’afficher ici.
+  </div>
+
+  <div class="gallery">
+    <img src="https://picsum.photos/id/1003/200/150" alt="Montagne enneigée" onmouseover="upDate(this)" onmouseleave="unDo()" onfocus="upDate(this)" onblur="unDo()">
+    <img src="https://picsum.photos/id/1016/200/150" alt="Chute d’eau en forêt" onmouseover="upDate(this)" onmouseleave="unDo()" onfocus="upDate(this)" onblur="unDo()">
+    <img src="https://picsum.photos/id/1025/200/150" alt="Chiot regardant la caméra" onmouseover="upDate(this)" onmouseleave="unDo()" onfocus="upDate(this)" onblur="unDo()">
+    <img src="https://picsum.photos/id/1043/200/150" alt="Plage au coucher du soleil" onmouseover="upDate(this)" onmouseleave="unDo()" onfocus="upDate(this)" onblur="unDo()">
+    <img src="https://picsum.photos/id/1059/200/150" alt="Forêt d’automne" onmouseover="upDate(this)" onmouseleave="unDo()" onfocus="upDate(this)" onblur="unDo()">
+    <img src="https://picsum.photos/id/1062/200/150" alt="Ville illuminée de nuit" onmouseover="upDate(this)" onmouseleave="unDo()" onfocus="upDate(this)" onblur="unDo()">
+  </div>
+
+  <script>
+    // Fonction appelée au survol ou au focus
+    function upDate(previewPic) {
+      console.log("Événement déclenché :", previewPic.alt);
+      const imageDiv = document.getElementById("image");
+      imageDiv.textContent = previewPic.alt;
+      imageDiv.style.backgroundImage = `url('${previewPic.src}')`;
+      imageDiv.style.color = "white";
+      imageDiv.style.textShadow = "1px 1px 3px black";
+    }
+
+    // Fonction appelée quand la souris ou le focus quitte l'image
+    function unDo() {
+      const imageDiv = document.getElementById("image");
+      imageDiv.textContent = "Survolez ou sélectionnez une image ci-dessous pour l’afficher ici.";
+      imageDiv.style.backgroundImage = "none";
+      imageDiv.style.color = "#555";
+      imageDiv.style.textShadow = "none";
+    }
+
+    // Fonction d'initialisation exécutée au chargement de la page
+    function initGallery() {
+      console.log("Page chargée — Initialisation de la galerie...");
+      const images = document.querySelectorAll(".gallery img");
+
+      // Boucle pour ajouter un tabindex à chaque image
+      for (let i = 0; i < images.length; i++) {
+        images[i].setAttribute("tabindex", "0");
+      }
+      console.log("Attributs tabindex ajoutés à toutes les images !");
+    }
+  </script>
+
+</body>
+</html>
